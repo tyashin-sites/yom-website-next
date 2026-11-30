@@ -87,34 +87,36 @@ export const SOURCES: Record<string, Source> = {
     title: 'All of the comprehensive privacy laws that take effect in 2026',
     url: 'https://www.multistate.us/insider/2026/2/4/all-of-the-comprehensive-privacy-laws-that-take-effect-in-2026',
   },
+  // 2025 enforcement cases: primary sources only (the regulator's own press
+  // release), re-checked 30 Nov 2026. Do not swap in law-firm summaries.
   healthline: {
     id: 'healthline',
-    publisher: 'Hunton Andrews Kurth',
-    title: 'California AG reaches record $1.55 million settlement with Healthline.com',
-    url: 'https://www.hunton.com/privacy-and-information-security-law/california-ag-reaches-record-1-55-million-settlement-with-healthline-com-for-alleged-ccpa-violations',
+    publisher: 'California Office of the Attorney General',
+    title: 'Attorney General Bonta announces largest CCPA settlement to date, secures $1.55 million from Healthline.com (1 July 2025)',
+    url: 'https://oag.ca.gov/news/press-releases/attorney-general-bonta-announces-largest-ccpa-settlement-date-secures-155',
   },
   tractorSupply: {
     id: 'tractorSupply',
-    publisher: 'White & Case',
-    title: 'CPPA issues record $1.35 million fine against Tractor Supply',
-    url: 'https://www.whitecase.com/insight-alert/california-privacy-protection-agency-issues-record-135-million-fine-against-tractor',
+    publisher: 'California Privacy Protection Agency',
+    title: "Nation's largest rural lifestyle retailer to pay $1.35M over CCPA violations (30 September 2025)",
+    url: 'https://cppa.ca.gov/announcements/2025/20250930.html',
   },
   cppaHonda: {
     id: 'cppaHonda',
     publisher: 'California Privacy Protection Agency',
-    title: 'CPPA enforcement announcement, 6 May 2025',
-    url: 'https://cppa.ca.gov/announcements/2025/20250506.html',
+    title: 'Honda settles with CPPA over privacy violations (12 March 2025)',
+    url: 'https://cppa.ca.gov/announcements/2025/20250312.html',
   },
   toddSnyder: {
     id: 'toddSnyder',
-    publisher: 'TrustArc',
-    title: 'Lessons from CCPA enforcement actions',
-    url: 'https://trustarc.com/resource/lessons-ccpa-enforcement-actions/',
+    publisher: 'California Privacy Protection Agency',
+    title: 'CPPA orders clothing retailer Todd Snyder to pay six-figure fine, overhaul privacy practices (6 May 2025)',
+    url: 'https://cppa.ca.gov/announcements/2025/20250506.html',
   },
   gpcSweep: {
     id: 'gpcSweep',
     publisher: 'California Office of the Attorney General',
-    title: 'Multi-state investigative sweep on Global Privacy Control',
+    title: 'Attorney General Bonta announces joint investigative privacy sweep with Colorado and Connecticut on Global Privacy Control (9 September 2025)',
     url: 'https://oag.ca.gov/node/608320',
   },
   adBlock: {

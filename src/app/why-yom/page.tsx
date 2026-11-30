@@ -125,13 +125,13 @@ export default function WhyYomPage() {
       >
         <p>
           Twenty US states had comprehensive privacy laws in effect by 2026.<fn.Ref id="stateLaws" /> The 2025
-          enforcement actions share a pattern: the companies had banners, but the data kept moving.
+          enforcement actions share a pattern: an opt-out was on offer, but it did not work.
         </p>
         <ul className="space-y-2 pl-5 [list-style:square]">
           <li>
-            Healthline paid <span className="tt-num">$1.55M</span> to the California AG after it kept sending
-            identifiers and article titles to ad partners after users opted out, despite having a GPC detector and a
-            banner.<fn.Ref id="healthline" />
+            Healthline paid <span className="tt-num">$1.55M</span> to the California AG. Its consent banner
+            claimed that unchecking a box turned off tracking cookies, and it didn&apos;t: data kept going to ad
+            partners after users opted out.<fn.Ref id="healthline" />
           </li>
           <li>
             Tractor Supply was fined <span className="tt-num">$1.35M</span> by the CPPA; its failures included not
