@@ -17,6 +17,14 @@ export const LEGAL_UPDATED_3_NOV = { label: '3 November 2026', iso: '2026-11-03'
 /** Documents whose text did not change on 2 November 2026 (acceptable use, cookies, vulnerability disclosure). */
 export const LEGAL_UPDATED_10_NOV = { label: '10 November 2026', iso: '2026-11-10' } as const;
 export const LEGAL_UPDATED_27_OCT = { label: '27 October 2026', iso: '2026-10-27' } as const;
+/**
+ * AI sub-processor notice (privacy 5 en + hi, /subprocessors). The date this text is published is the
+ * day the 30-day sub-processor notice starts (DPA 6), and `AI_SUBPROCESSOR_START` is the first day after
+ * it. When the publish day moves, move both: the product opens the AI features to customers on that
+ * second date (YOM `AI_CUSTOMER_START`, packages/agents/wrangler.toml), never earlier.
+ */
+export const LEGAL_UPDATED_AI = { label: '26 December 2026', iso: '2026-12-26' } as const;
+export const AI_SUBPROCESSOR_START = { label: '26 January 2027', iso: '2027-01-26' } as const;
 
 export const legalDocs = [
   { href: '/terms', label: 'Terms of Service' },

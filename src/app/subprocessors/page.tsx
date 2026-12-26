@@ -1,12 +1,12 @@
 import { pageMetadata } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { LegalPage } from '@/components/LegalPage';
-import { legalContact, legalEntities } from '@/config/legal';
+import { AI_SUBPROCESSOR_START, LEGAL_UPDATED_AI, legalContact, legalEntities } from '@/config/legal';
 import { EntityBlock } from '@/components/LegalEntities';
 
 const TITLE = 'Sub-processors';
 const DESCRIPTION =
-  'Who processes personal data for YOM: our group companies in India, Estonia and Canada, Cloudflare for hosting, storage and compute, Resend for email, Slack for internal alerts, and the providers we use for payments, sign-in and our website, with 30 days’ notice of changes.';
+  'Who processes personal data for YOM: our group companies in India, Estonia and Canada, Cloudflare for hosting, storage and compute, Anthropic for the optional AI features, Resend for email, Slack for internal alerts, and the providers we use for payments, sign-in and our website, with 30 days’ notice of changes.';
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: '/subprocessors' });
 
 type Row = [name: string, purpose: string, data: string, location: string];
@@ -65,9 +65,15 @@ const GROUP: Row[] = [
 const SERVICE: Row[] = [
   [
     'Cloudflare, Inc.',
-    'Hosting and compute (Workers, Pages, Durable Objects), databases (D1), object storage (R2), queues, key-value storage, analytics storage, DNS, TLS, custom domains for client portals, and AI inference for optional AI features (Workers AI)',
+    'Hosting and compute (Workers, Pages, Durable Objects), databases (D1), object storage (R2), queues, key-value storage, analytics storage, DNS, TLS and custom domains for client portals',
     'All Customer Data and Account Data',
     'Global network; United States and other countries',
+  ],
+  [
+    'Anthropic, PBC',
+    `AI model provider for the optional AI features (wording of AI reports and of answers to questions), only for customers who switch those features on, from ${AI_SUBPROCESSOR_START.label}`,
+    'Aggregated report figures of the customer’s project (totals, changes and rankings by page, source, campaign, country, device, event or product) and the questions its users type. No visitor-level records, identifiers or IP addresses',
+    'United States and other countries',
   ],
   [
     'Resend',
@@ -98,6 +104,7 @@ export default function SubprocessorsPage() {
       <LegalPage
         title={TITLE}
         path="/subprocessors"
+        updated={LEGAL_UPDATED_AI}
         intro={
           <p>
             These are the companies that process personal data for YOM, as described in our{' '}
@@ -142,6 +149,17 @@ export default function SubprocessorsPage() {
           <a href={`mailto:${e.email}?subject=Sub-processor%20notices`}>{e.email}</a> with the subject &ldquo;Sub-processor
           notices&rdquo;. You may object as section 6 of the <a href="/dpa#subprocessors">DPA</a> describes.
         </p>
+
+        <h3 id="recent-changes">Recent changes</h3>
+        <ul>
+          <li>
+            <time dateTime={LEGAL_UPDATED_AI.iso}>{LEGAL_UPDATED_AI.label}</time>: Anthropic, PBC added as the AI
+            model provider for the optional AI features. It processes Customer Data from{' '}
+            <time dateTime={AI_SUBPROCESSOR_START.iso}>{AI_SUBPROCESSOR_START.label}</time>, and only for customers
+            who have switched those features on. From the same day Cloudflare no longer provides AI inference for
+            them. No customer had the AI features switched on when this notice was published.
+          </li>
+        </ul>
       </LegalPage>
     </>
   );

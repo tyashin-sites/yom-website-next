@@ -22,6 +22,44 @@ Gupta**, named. K1 text lives once in `src/config/legal.ts` (`k1`, `k1Summary`) 
 page, the grievance pages, the footer, the about page and llms.txt; the JSON-LD graph has
 `#org-india`, `#org-estonia` and `#org-canada` as parents of `#organization`.
 
+## 2026-12-26 update: Anthropic as AI sub-processor (optional AI features)
+
+Why: the AI features of YOM (the paid AI add-on: seven report agents and questions in plain words) moved
+from Cloudflare Workers AI to Anthropic's Claude API (YOM PR aapastech/yourownmetrics, branch
+`feat/ai-agents-claude`, `docs/ai-agents.md`). Privacy section 5 used to say these features "run on our
+hosting provider's AI service" and that "we do not send Customer Data to other AI model providers". That
+stops being true the day a customer's AI run reaches Anthropic, so the text and the sub-processor list
+change first, and the product waits out the notice period.
+
+Decided by Claude acting as counsel on the user's standing instruction; the protective reading was taken
+at each point:
+
+- Aggregated report figures are treated as Customer Data for notice purposes, although most of them are
+  not personal data, because `/subprocessors` promises notice for "Customer Data" and the labels in them
+  (page paths, campaign names, referrers) are written by website visitors.
+- The 30-day notice (DPA section 6, `/subprocessors`) runs from the day this text is published
+  (`LEGAL_UPDATED_AI`). The product opens the AI features to customers on `AI_SUBPROCESSOR_START`, the day
+  after it ends, through the YOM setting `AI_CUSTOMER_START` (closed when unset). Our own organizations
+  (group companies, our own data) can be let in earlier with `AI_INTERNAL_TENANTS`. If the publish day
+  moves, both constants in `src/config/legal.ts` and the YOM setting move with it.
+- No customer had the AI features switched on when the notice was published (checked that day).
+- The same notice goes by email to account owners (privacy section 17: the section 5 change is treated
+  as material) and to anyone who asked for "Sub-processor notices" (DPA section 6).
+
+| Statement (page) | Source |
+|---|---|
+| Privacy 5 (en + hi): optional AI features send aggregated report figures of the customer's own project and the questions a user types to Anthropic, which writes the wording | YOM `packages/agents/src/data/facts.ts` (what is built), `agents/narrative.ts` and `agents/nl-query/index.ts` (what is sent), `docs/ai-agents.md` "What is sent to the model provider" |
+| Privacy 5: no visitor-level records, visitor or session identifiers, or IP addresses are sent | YOM `packages/agents/test/facts.test.ts` ("sends aggregates only"), `test/nl-query-injection.test.ts` ("never returns a visitor or session identifier"); the question plan schema has no such column (`agents/nl-query/plan.ts`) |
+| Privacy 5: Anthropic is our sub-processor and its terms do not allow it to train its models on the data | Anthropic Commercial Terms of Service, section B ("Anthropic may not train models on Customer Content from Services") and section C with the Anthropic Data Processing Addendum, section B.1 (Anthropic is the customer's processor), read 24 Dec 2026: https://www.anthropic.com/legal/commercial-terms, https://www.anthropic.com/legal/data-processing-addendum |
+| Privacy 5: "We do not send Customer Data to any other AI model provider" | YOM `packages/agents/src/llm/client.ts` is the only file that calls a model; Workers AI binding removed (`packages/agents/wrangler.toml`; `test/wording.test.ts` "no Workers AI left") |
+| `/subprocessors`: Anthropic, PBC; purpose; data; "United States and other countries" | Contracting entity outside the EEA, Switzerland and the UK is Anthropic, PBC (Commercial Terms preamble); the API routes inference globally by default and the DPA names no fixed country (transfers under SCC Modules 2/3, DPA section I and Schedule 3) |
+| `/subprocessors`: Cloudflare row no longer lists AI inference | YOM `packages/agents/wrangler.toml` has no `[ai]` binding |
+| `/subprocessors` "Recent changes": dates, "only for customers who have switched those features on", "No customer had the AI features switched on when this notice was published" | YOM `packages/shared/src/ai/limits.ts` `aiAccess`; plan gating `requireAi` in `packages/api/src/routes/agents.ts`; production checked on the publish day |
+
+Not changed: Terms section 14 already covers "AI-generated outputs" in the warranty disclaimer; the DPA
+lists sub-processors by reference to `/subprocessors`; EU and UK transfers to Anthropic fall under the
+SCCs already described in DPA section 11 and privacy section 15.
+
 ## 2026-10-27 update: Aapastech OÜ for the EU and the UK (counsel v2.0)
 
 Source: `COUNSEL-DETERMINATIONS.md` v2.0 (§1, §8 E1 to E8) and `PUBLISH-KIT.md` v2.0 (K1 v2.0, billing
@@ -162,7 +200,7 @@ in that checkout is stale; always check `origin/main`.
 | Meta `_fbp`/`_fbc` read, never set, marketing consent only | `packages/sdk/src/core/forwarders.ts:100-125` |
 | Ad-platform forwarding (Meta CAPI, GA4 MP) requires marketing consent and no GPC | `packages/pipeline/src/ad-delivery.ts`, `packages/shared/src/analytics/destinations.ts` (`suppressed_consent`) |
 | Dashboard local storage `yom_token`, `yom_user`, `yom_tenant`, `yom_selected_project`; cleared on sign-out (except project) | `packages/dashboard/src/modules/auth/authSlice.ts`, `app/projectSlice.ts` |
-| Sub-processors: Cloudflare (Workers, Pages, D1, R2, KV, Queues, DO, Analytics Engine, Workers AI), Resend, Stripe, Razorpay (IN), Google sign-in, Slack (internal alerts) | `packages/*/wrangler.toml`; `packages/shared/src/utils/email-service.ts`; `packages/api/src/services/{stripe,razorpay}-provider.ts`; `packages/api/src/routes/auth.ts` (tokeninfo); `packages/api/src/index.ts` (Slack). No Anthropic/OpenAI/Sentry found. |
+| Sub-processors: Cloudflare (Workers, Pages, D1, R2, KV, Queues, DO, Analytics Engine), Anthropic (optional AI features; see the 2026-12-26 update), Resend, Stripe, Razorpay (IN), Google sign-in, Slack (internal alerts) | `packages/*/wrangler.toml`; `packages/shared/src/utils/email-service.ts`; `packages/api/src/services/{stripe,razorpay}-provider.ts`; `packages/api/src/routes/auth.ts` (tokeninfo); `packages/api/src/index.ts` (Slack). No Anthropic/OpenAI/Sentry found. |
 | Website contact form → Tyashin (Cloudflare + MongoDB Atlas, email via SendGrid or Resend by env) | `tyashin-platform/aapastech-backend/src/routes/contact.ts`, `src/lib/email.ts`, `ARCHITECTURE.md` |
 | Security measures: bcrypt passwords, hashed API keys, AES-GCM for secrets/destination credentials, RBAC owner/admin/analyst/viewer, TOTP MFA, per-tenant D1, rate limits, HMAC webhooks, audit log writer | `packages/shared/src/utils/index.ts`, `analytics/crypto.ts`, `api/src/middleware/auth.ts`, `api/src/routes/mfa.ts`, `api/src/routes/v2/audit.ts`, `api/wrangler.toml` |
 
@@ -203,7 +241,7 @@ First listed 2026-10-23. Status re-checked 2026-10-26 against YOM prod (main 75f
 - SCC module selection settled (Module 3; clauses 17/18 Estonia). Open: Swiss FADP wording.
 - Law 25: privacy-impact assessment for transfers outside Quebec (we state we assess them; make
   sure that process exists), and the confidentiality-incident register.
-- CCPA service-provider language vs. Workers AI processing of aggregated customer data.
+- CCPA service-provider language vs. AI processing of aggregated customer data (Anthropic since the 2026-12-26 update; its DPA makes it a service provider that does not sell or share).
 
 ## 27 October 2026 (billing, owner statement)
 
