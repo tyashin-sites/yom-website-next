@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { LegalPage } from '@/components/LegalPage';
-import { LEGAL_UPDATED_3_NOV, legalEntities, legalOfficer } from '@/config/legal';
+import { LEGAL_UPDATED_AI, legalEntities, legalOfficer } from '@/config/legal';
 import { EntityBlock, OfficerBlock } from '@/components/LegalEntities';
 
 const TITLE = 'Privacy Policy';
@@ -43,7 +43,7 @@ export default function PrivacyPage() {
       <JsonLd page={{ path: '/privacy', title: TITLE, description: DESCRIPTION }} />
       <LegalPage
         title={TITLE}
-        updated={LEGAL_UPDATED_3_NOV}
+        updated={LEGAL_UPDATED_AI}
         path="/privacy"
         toc={TOC}
         intro={
@@ -197,8 +197,12 @@ export default function PrivacyPage() {
           We use Customer Data only to provide, secure and support the service for that customer, as the DPA sets out,
           and to make aggregated statistics that identify no one, as section 6 of our <a href="/terms#aggregated-data">Terms</a>{' '}
           allows. We do not sell it, use it for our own advertising, or combine it across customers to profile End Users.
-          Optional AI features for customers who enable them run on our hosting provider&rsquo;s AI service using that
-          customer&rsquo;s aggregated report data; we do not send Customer Data to other AI model providers.
+          Optional AI features are there for customers who switch them on. For those customers we send aggregated
+          report figures for their own project (totals, changes and rankings by page, source, campaign, country,
+          device, event or product), and any question a user types, to Anthropic, which writes the wording of the
+          report or answer. We do not send it visitor-level records, visitor or session identifiers, or IP addresses.
+          Anthropic processes this data as our sub-processor, and its terms do not allow it to train its models on
+          it. We do not send Customer Data to any other AI model provider.
         </p>
 
         <h2 id="purposes">6. Purposes and legal bases</h2>

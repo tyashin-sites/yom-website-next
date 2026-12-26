@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMetadata, siteUrl } from '@/lib/seo';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { LegalPage } from '@/components/LegalPage';
-import { LEGAL_UPDATED_3_NOV, legalEntities, legalOfficer } from '@/config/legal';
+import { LEGAL_UPDATED_AI, legalEntities, legalOfficer } from '@/config/legal';
 import { EntityBlockHindi, OfficerBlockHindi } from '@/components/LegalEntities';
 
 /**
@@ -63,7 +63,7 @@ export default function PrivacyHindiPage() {
       />
       <LegalPage
         title={TITLE}
-        updated={LEGAL_UPDATED_3_NOV}
+        updated={LEGAL_UPDATED_AI}
         path="/privacy/hi"
         lang="hi"
         trail={[
@@ -238,9 +238,12 @@ export default function PrivacyHindiPage() {
           करने के लिए करते हैं, जैसा DPA में बताया गया है, और ऐसे समेकित आँकड़े बनाने के लिए जिनसे किसी की पहचान नहीं
           होती, जैसा हमारी <a href="/terms/hi#aggregated-data">शर्तों</a> का खंड 6 अनुमति देता है। हम इसे बेचते नहीं,
           अपने विज्ञापन के लिए इस्तेमाल नहीं करते, और अंतिम उपयोगकर्ताओं की प्रोफ़ाइल बनाने के लिए अलग-अलग ग्राहकों का
-          डेटा नहीं मिलाते। जो ग्राहक वैकल्पिक AI सुविधाएँ चालू करते हैं, उनके लिए ये सुविधाएँ हमारे होस्टिंग प्रदाता
-          की AI सेवा पर उसी ग्राहक के समेकित रिपोर्ट डेटा से चलती हैं; हम ग्राहक डेटा अन्य AI मॉडल प्रदाताओं को नहीं
-          भेजते।
+          डेटा नहीं मिलाते। वैकल्पिक AI सुविधाएँ उन्हीं ग्राहकों के लिए हैं जो इन्हें चालू करते हैं। ऐसे ग्राहकों के लिए
+          हम उनके अपने प्रोजेक्ट के समेकित रिपोर्ट आँकड़े (पेज, स्रोत, कैंपेन, देश, डिवाइस, इवेंट या प्रोडक्ट के
+          अनुसार कुल संख्याएँ, बदलाव और रैंकिंग) और उपयोगकर्ता का लिखा कोई भी सवाल Anthropic को भेजते हैं, जो रिपोर्ट
+          या जवाब के शब्द लिखता है। हम उसे किसी एक विज़िटर के रिकॉर्ड, विज़िटर या सेशन की पहचान, या IP पते नहीं
+          भेजते। Anthropic यह डेटा हमारे उप-प्रोसेसर के रूप में प्रोसेस करता है, और उसकी शर्तें उसे इस डेटा पर अपने
+          मॉडल प्रशिक्षित करने की अनुमति नहीं देतीं। हम ग्राहक डेटा किसी और AI मॉडल प्रदाता को नहीं भेजते।
         </p>
 
         <h2 id="purposes">6. उद्देश्य और कानूनी आधार</h2>
