@@ -810,3 +810,20 @@ html:root {
   from { transform: translate(0, 0); }
   to { transform: translate(5px, -4px); }
 }
+
+/* Brand-kit logo pair (components/brand/BrandMark.tsx): one per colour scheme. */
+.on-dark-scheme,
+:root[data-theme='dark'] .on-light-scheme {
+  display: none;
+}
+:root[data-theme='dark'] .on-dark-scheme {
+  display: inline;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .on-light-scheme {
+    display: none;
+  }
+  :root:not([data-theme='light']) .on-dark-scheme {
+    display: inline;
+  }
+}

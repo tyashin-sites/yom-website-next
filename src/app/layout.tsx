@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { bodyFont, displayFont, monoFont } from '@/lib/fonts';
 import { SITE, siteUrl } from '@/lib/seo';
 import { siteConfig } from '@/config/site';
+import { BrandKitStyle } from '@/components/BrandKitStyle';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { MotionFX } from '@/components/motion/MotionFX';
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-CA" className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: CANONICAL_BRAND_CSS }} />
+        <BrandKitStyle />
       </head>
       <body className="bg-background font-body text-foreground antialiased">
         <a href="#main" className="skip-link">

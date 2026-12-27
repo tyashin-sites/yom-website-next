@@ -1,6 +1,6 @@
 import { primaryNav, siteConfig, withBlog } from '@/config/site';
 import { getBlogStatusAtBuild } from '@/lib/blog';
-import { Wordmark } from './brand/Mark';
+import { BrandMark } from './brand/BrandMark';
 import { MobileNav } from './MobileNav';
 import { HeaderFX } from './motion/HeaderFX';
 
@@ -11,7 +11,7 @@ export async function Header() {
     <header className="site-header sticky top-0 z-50">
       <div className="container-y flex h-16 items-center justify-between gap-6">
         <a href="/" aria-label="YOM home" className="shrink-0">
-          <Wordmark />
+          <BrandMark />
         </a>
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-7 text-[0.92rem] font-medium">

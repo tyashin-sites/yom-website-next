@@ -2,7 +2,7 @@ import { footerNav, siteConfig, withBlog } from '@/config/site';
 import { k1 } from '@/config/legal';
 import { EntityLine } from './LegalEntities';
 import { getBlogStatusAtBuild } from '@/lib/blog';
-import { Wordmark } from './brand/Mark';
+import { BrandMark } from './brand/BrandMark';
 
 export async function Footer() {
   const year = new Date().getFullYear();
@@ -13,7 +13,7 @@ export async function Footer() {
       <div className="container-y grid gap-12 py-16 lg:grid-cols-[1.3fr_2fr]">
         <div className="max-w-sm">
           <a href="/" aria-label="YOM home">
-            <Wordmark />
+            <BrandMark />
           </a>
           <p className="mt-5 font-heading text-2xl leading-snug">{siteConfig.tagline}</p>
           <p className="mt-4 text-sm text-muted">
