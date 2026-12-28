@@ -1,8 +1,9 @@
 # Contact form → Tyashin Contact Form & Lead Capture plugin
 
 `/contact` renders `src/components/ContactForm.tsx`, which posts JSON to this site's
-`/api/contact` (`src/app/api/contact/route.ts`). The route validates, logs the lead with a
-`LEAD:` prefix (always, so nothing is lost), and forwards it server-to-server to the plugin:
+`/api/contact` (`src/app/api/contact/route.ts`). The route validates, sends the lead
+server-to-server to the plugin and waits for the answer. It logs the lead's id or the error status,
+never what the visitor typed:
 
 ```
 POST {TYASHIN_API_URL}/api/v1/contact/public/submit
@@ -19,7 +20,7 @@ Plugin handler: `tyashin-platform/aapastech-backend/src/routes/contact.ts` (`pub
 
 | Name | Kind | Value | Notes |
 |---|---|---|---|
-| `TYASHIN_API_KEY` | **Worker secret** (runtime) | The YOM website project's API key (admin.tyashin.com → project → API key) | Without it the route is log-only. The `/adopt` workflow normally sets it; otherwise `wrangler secret put TYASHIN_API_KEY --name site-yom-website`. |
+| `TYASHIN_API_KEY` | **Worker secret** (runtime) | The YOM website project's API key (admin.tyashin.com → project → API key) | Without it the form tells the visitor the message was not sent. The `/adopt` workflow normally sets it; otherwise `wrangler secret put TYASHIN_API_KEY --name site-yom-website`. |
 | `TYASHIN_API_URL` | var (already in `wrangler.jsonc`) | `https://website-api.tyashin.com` | Leave as is. |
 
 The key resolves the project by hash (`apiKeyMiddleware`). The forward sends no `Origin`
@@ -42,12 +43,12 @@ Install + enable the plugin, then:
 
 Behaviour to know:
 
-- **Rate limit:** the public endpoint allows 5 submissions per minute per API key. All site
-  leads share the key, so a burst over 5/min gets 429; the lead is still in the `LEAD:` log.
+- **Rate limit:** the public endpoint allows 5 submissions per minute per visitor and 60 per site. Over
+  it the plugin answers 429 and the visitor is asked to try again.
 - **Spam:** submissions under 2 s after the form rendered are flagged as spam (the form sends
   `renderedAt`), as are the plugin's heuristic matches.
 - **Plan cap:** non-spam leads count toward the plugin plan's monthly limit; over the cap the
-  plugin refuses and notifies the admins. The lead is still in the log.
+  plugin refuses, notifies the admins, and the visitor is told the message was not sent.
 
 ## Smoke test after deploy
 
@@ -58,7 +59,7 @@ curl -s -X POST https://yom.aapastech.com/api/contact \
 ```
 
 Expect `{"ok":true}`, a row in the plugin inbox, and an email to the notify list. Then archive
-the test row. `wrangler tail site-yom-website` shows `LEAD:` and any `platform forward failed (<status>)`.
+the test row. `wrangler tail site-yom-website` shows `LEAD: stored, id <n>` or the error status.
 
 Note: `/api/*` must stay with this site in the yom.aapastech.com router (it is not in the
 dashboard path list, `src/config/router-paths.json`).
