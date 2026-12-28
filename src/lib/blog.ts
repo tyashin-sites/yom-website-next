@@ -1,5 +1,6 @@
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { siteConfig } from '@/config/site';
+import { sanitizeHtml } from '@/lib/html-sanitizer';
 
 /**
  * Native blog data (addendum §2 + §3d/§3e/§3g). Posts are written in Tyashin
@@ -347,19 +348,15 @@ export function markdownToHtml(md: string): string {
 }
 
 /**
- * Post bodies come from the project's own CMS, but they are still rendered as
- * raw HTML, so strip anything executable: script/style/iframe/object/embed/
- * form elements, inline event handlers and javascript: URLs. A body <h1> is
- * demoted (the page title is the only h1).
+ * Post bodies are rendered as raw HTML, so they go through the platform's
+ * allowlist sanitizer. The platform already sends them sanitized; running it
+ * here too covers what `markdownToHtml` builds. A body <h1> is demoted (the
+ * page title is the only h1).
  */
 export function sanitizePostHtml(html: string): string {
-  return html
-    .replace(/<(script|style|iframe|object|embed|form|noscript|template)\b[\s\S]*?<\/\1\s*>/gi, '')
-    .replace(/<(script|style|iframe|object|embed|form|link|meta|base)\b[^>]*\/?>/gi, '')
-    .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-    .replace(/(href|src|xlink:href|action)\s*=\s*(["']?)\s*(?:javascript|vbscript|data:text\/html)[^"'\s>]*\2/gi, '$1="#removed"')
-    .replace(/<h1(\s[^>]*)?>/gi, '<h2$1>')
-    .replace(/<\/h1>/gi, '</h2>');
+  return sanitizeHtml(html)
+    .replace(/<h1(?=[\s>])/g, '<h2')
+    .replace(/<\/h1>/g, '</h2>');
 }
 
 export function postBodyHtml(post: BlogPost): string {
