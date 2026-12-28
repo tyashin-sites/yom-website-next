@@ -19,6 +19,13 @@ describe('blog: post HTML', () => {
     expect(sanitizePostHtml(html)).toBe(html);
   });
 
+  it('is not fooled by tags that only appear once others are removed', () => {
+    expect(sanitizePostHtml('<scr<script></script>ipt>P()</script>')).not.toMatch(/<script/i);
+    expect(sanitizePostHtml('<img src=x/onerror=P()>')).not.toMatch(/ onerror=/i);
+    expect(sanitizePostHtml('<a href="java&#x09;script:P()">a</a>')).toBe('<a>a</a>');
+    expect(sanitizePostHtml(markdownToHtml('[a](javascript:P())'))).not.toContain('javascript');
+  });
+
   it('renders the markdown subset', () => {
     const html = markdownToHtml('# Title\n\nPara with **bold** and [a link](/pricing).\n\n- one\n- two\n\n> quote');
     expect(html).toContain('<h2>Title</h2>');
